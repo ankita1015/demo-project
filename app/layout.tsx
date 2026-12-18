@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans, Source_Serif_4 } from "next/font/google";
+import { Kaushan_Script, Noto_Sans, Source_Serif_4 } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -8,6 +8,7 @@ import "./globals.css";
 
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--serif", display: "swap" });
 const sans = Noto_Sans({ subsets: ["latin"], variable: "--sans", display: "swap" });
+const script = Kaushan_Script({ weight: "400", subsets: ["latin"], variable: "--script", display: "swap" });
 
 const description = "Garden AMC, maintenance, landscaping, lawn development, plant supply, pest control and drip irrigation in Kadi, Gujarat. Call Kishan Patel on 6355272037.";
 
@@ -34,7 +35,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en-IN" className={`${serif.variable} ${sans.variable} ${script.variable}`}>
       {/* Browser extensions such as Grammarly add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>
         <a className="skip" href="#main">Skip to content</a>

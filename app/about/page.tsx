@@ -17,7 +17,7 @@ export default function About() {
           <p>That means one number to call, whether you want a new garden, a yearly maintenance contract, or help with a plant that isn’t doing well.</p>
         </div>
       </section>
-      <section className="wrap section flush reasons">
+      <section className="wrap section reasons">
         <h2>What you can expect</h2>
         <dl>{reasons.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
       </section>

@@ -3,7 +3,6 @@
 Placeholder photos from Unsplash (free for commercial use under the Unsplash License).
 Replace them with photos of your own work: keep the same file names.
 
-- `hero.webp`: photo by Ronin, https://unsplash.com/photos/a-flower-garden-with-a-gazebo-in-the-middle-of-it-qD_KGPIdSO8
 - `amc.webp`: photo by Vanburn Gonsalves, https://unsplash.com/photos/person-in-green-uniform-trimming-hedge-79dJdOpFVrk
 - `maintenance.webp`: photo by Margarita Shtyfura, https://unsplash.com/photos/a-man-is-trimming-a-tree-with-a-pair-of-pliers-B0CDmYV7geQ
 - `development.webp`: photo by QY Liu, https://unsplash.com/photos/lush-green-garden-with-blooming-flowers-and-brick-lamp-post-184tM0HpxPA

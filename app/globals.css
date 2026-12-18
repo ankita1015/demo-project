@@ -4,7 +4,9 @@
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
-body { font: 1.0625rem/1.65 var(--sans), sans-serif; color: var(--ink); background: #fff; }
+body { font: 1.0625rem/1.65 var(--sans), sans-serif; color: var(--ink); background: #e9f6d8; }
+/* Garden background behind every page. A fixed layer works on iPhones, unlike background-attachment. */
+body::before { content: ""; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(/images/garden-background.webp) 50% 41% / cover; }
 img { display: block; width: 100%; height: auto; }
 a { color: inherit; }
 ul, ol { list-style: none; padding: 0; }
@@ -14,8 +16,7 @@ h2 { font-size: clamp(1.75rem, 3.3vw, 2.6rem); font-weight: 700; letter-spacing:
 h3 { font-size: 1.3rem; font-weight: 650; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
-.section { padding-block: clamp(3.5rem, 7vw, 6rem); }
-.flush { padding-top: 0; }
+.section { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
 .tint { background: var(--tint); }
 .section-head { max-width: 40rem; margin-bottom: 2.25rem; }
 .section-head p { margin-top: .7rem; color: var(--soft); }
@@ -42,16 +43,23 @@ h3 { font-size: 1.3rem; font-weight: 650; }
 .nav a:not(.btn):hover, .nav a[aria-current] { border-color: var(--leaf); }
 .menu-btn { display: none; }
 
-.swoosh { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(44px, 7.6vw, 110px); }
-.hero { position: relative; display: grid; min-height: min(720px, 82vh); background: var(--forest); color: #fff; overflow: hidden; isolation: isolate; }
-.hero > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 60% 60%; z-index: -2; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(4 40 21 / .93) 0%, rgb(4 40 21 / .8) 38%, rgb(4 40 21 / .12) 78%); }
-.hero-text { align-self: center; padding-block: 4.5rem clamp(6rem, 12vw, 10rem); }
-.hero h1 { color: #fff; max-width: 12ch; }
-.hero p { max-width: 33rem; margin-top: 1.2rem; font-size: 1.2rem; }
-.page-head { position: relative; background: var(--forest); color: #fff; padding-block: clamp(3rem, 6vw, 5rem) clamp(5.5rem, 12vw, 10rem); }
-.page-head h1 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-width: 20ch; }
-.page-head p { margin-top: 1rem; max-width: 38rem; font-size: 1.15rem; }
+.hero { position: relative; color: #fff; background: #043317; overflow: hidden; margin-bottom: 2.5rem; }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-poster { display: none; }
+.hero-logo { position: absolute; left: 13%; top: 4.5%; width: min(26%, 400px); }
+.hero-text { display: flex; flex-direction: column; justify-content: center; width: 38%; min-height: clamp(530px, 52.4vw, 860px); margin-left: auto; padding: 2rem 4vw 3rem 0; transform: translateX(-1vw); }
+.hero h1 { font: 400 clamp(2.7rem, 4.5vw, 4.8rem)/1.2 var(--script), cursive; letter-spacing: 0; color: #fff; }
+.hero h1 span { color: #f3e61b; }
+.hero p { margin-top: 1.2rem; font-size: 1.15rem; max-width: 30rem; }
+.page-head { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: radial-gradient(ellipse 60% 50% at 32% 50%, rgb(255 255 255 / .85), rgb(255 255 255 / 0)); }
+.page-head h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-width: 20ch; }
+.page-head p { margin-top: .8rem; max-width: 38rem; font-size: 1.15rem; font-weight: 500; }
+
+/* Content sits on white sheets so text stays readable over the garden. */
+main > :is(.section, .tint, .amc, .closing) { width: min(1240px, 100% - 2rem); margin: 0 auto 2.5rem; padding-inline: clamp(1.1rem, 3vw, 2.75rem); border-radius: 20px; overflow: hidden; }
+main > .section { background: rgb(255 255 255 / .98); }
+main > * > .wrap { width: 100%; }
+main > .page-head > .wrap { width: min(1150px, 100% - 2.5rem); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 2.5rem 1.75rem; }
 .card { text-decoration: none; }
@@ -119,7 +127,7 @@ figcaption { margin-top: .5rem; font-size: .95rem; color: var(--soft); }
 .form .btn { justify-self: start; }
 .hint { font-size: .95rem; color: var(--soft); }
 
-.footer { border-top: 6px solid var(--leaf); padding-block: 3rem 1.5rem; }
+.footer { background: #fff; border-top: 6px solid var(--leaf); padding-block: 3rem 1.5rem; }
 .footer-grid { display: grid; grid-template-columns: 1.2fr 2fr 1fr; gap: 2.5rem; }
 .footer-logo { width: 220px; margin-bottom: 1rem; }
 .footer h2 { font-size: 1.15rem; margin-bottom: .6rem; }
@@ -134,13 +142,25 @@ figcaption { margin-top: .5rem; font-size: .95rem; color: var(--soft); }
 .quick-chat { background: #12733a; border-radius: 26px; box-shadow: 0 4px 14px rgb(6 57 31 / .28); }
 .quick .quick-call { display: none; }
 
+/* Phones and tablets show the poster itself. */
+@media (max-width: 1023px) {
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .hero-art, .hero-logo { display: none; }
+  .hero-poster { display: block; }
+  .hero-text { width: auto; min-height: 0; margin: 0; padding: 2rem; transform: none; }
+}
+@media (max-width: 639px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-text { padding: 1.5rem 1.25rem 2rem; }
+  .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero p { margin-top: 0; }
+}
 @media (max-width: 860px) {
   .header-row { flex-wrap: wrap; min-height: 72px; }
   .logo img { width: 142px; }
   .menu-btn { display: block; min-height: 44px; padding-inline: 1rem; font: 600 1rem var(--sans), sans-serif; color: var(--forest); background: none; border: 2px solid var(--line); border-radius: 8px; }
   .nav { display: none; }
   .nav.open { display: grid; gap: .25rem; width: 100%; padding-bottom: 1.25rem; }
-  .hero::before { background: linear-gradient(rgb(4 40 21 / .86), rgb(4 40 21 / .62)); }
   .amc-grid, .reasons, .faq, .detail, .contact { grid-template-columns: minmax(0, 1fr); }
   .amc-grid { gap: 0; }
   .amc-grid img { min-height: 0; height: 260px; border-radius: 0 0 90px 0; }

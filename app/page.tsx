@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Actions, ClosingCta, ServiceCard, Swoosh } from "@/components/Blocks";
+import { ClosingCta, ServiceCard } from "@/components/Blocks";
+import Hero from "@/components/Hero";
 import Photo from "@/components/Photo";
 import { faqs, gallery, reasons, services } from "@/lib/site";
 
@@ -17,15 +18,7 @@ export default function Home() {
   const others = services.filter((s) => !featured.includes(s.slug));
   return (
     <>
-      <section className="hero">
-        <Photo name="hero" alt="Garden with a round flower bed, green lawn and white pergola" priority />
-        <div className="wrap hero-text">
-          <h1>A greener garden, cared for all year</h1>
-          <p>Garden design, planting, lawns and maintenance for homes and businesses in Kadi, Gujarat.</p>
-          <Actions />
-        </div>
-        <Swoosh />
-      </section>
+      <Hero />
 
       <section className="wrap section">
         <div className="section-head">
@@ -55,7 +48,7 @@ export default function Home() {
         <dl>{reasons.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
       </section>
 
-      <section className="wrap section flush">
+      <section className="wrap section">
         <div className="section-head">
           <h2>Ideas for your garden</h2>
           <p>Show us a style you like and we will talk about what would work in your space.</p>
