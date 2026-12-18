@@ -23,11 +23,14 @@ Open http://localhost:3000
 
 The finished site is written to `out/`. To check it: `npm run preview`.
 
-## Publish on Cloudflare Pages
+## Publish on Cloudflare
 
 1. Push this repository to GitHub.
-2. In the Cloudflare dashboard, create a Pages project and connect the repository.
-3. Framework preset: Next.js (Static HTML Export). Build command: `npm run build`. Output directory: `out`.
-4. After the first deploy, add the environment variable `NEXT_PUBLIC_SITE_URL` with the live address, then redeploy.
+2. In the Cloudflare dashboard, open Workers & Pages and import the repository.
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+4. After the first deploy, add the build variable `NEXT_PUBLIC_SITE_URL` with the live address, then redeploy.
+
+`wrangler.jsonc` tells Cloudflare to serve the static files in `out/`. Its `name` must match the
+project name in the Cloudflare dashboard.
 
 Every later push to `main` updates the live site.
